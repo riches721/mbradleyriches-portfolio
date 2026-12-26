@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. B[RAD]LEY — Portfolio</title>
+
+  <!-- Google Fonts: Anton (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0D1117;
+      --bg-card: #161B22;
+      --text-main: #F8F9FA;
+      --text-muted: #9CA3AF;
+      --red: #E23636;
+      --blue: #1D4ED8;
+      --border: #262C36;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* Subtle Ben-Day Halftone Dot Pattern (5–8% opacity) */
+    .benday-hero {
+      background-image:
+        radial-gradient(rgba(226, 54, 54, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(29, 78, 216, 0.07) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .benday-card-red {
+      background-color: #11161f;
+      background-image:
+        radial-gradient(rgba(226, 54, 54, 0.16) 1.4px, transparent 1.4px),
+        linear-gradient(135deg, rgba(226, 54, 54, 0.22) 0%, rgba(13, 17, 23, 0.9) 65%, rgba(29, 78, 216, 0.2) 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+
+    .benday-card-blue {
+      background-color: #101622;
+      background-image:
+        radial-gradient(rgba(29, 78, 216, 0.18) 1.4px, transparent 1.4px),
+        linear-gradient(135deg, rgba(29, 78, 216, 0.24) 0%, rgba(13, 17, 23, 0.9) 65%, rgba(226, 54, 54, 0.18) 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+
+    .benday-card-neutral {
+      background-color: #121720;
+      background-image:
+        radial-gradient(rgba(248, 249, 250, 0.08) 1.3px, transparent 1.3px),
+        radial-gradient(rgba(226, 54, 54, 0.09) 1.3px, transparent 1.3px);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+    }
+
+    /* Wordmark RAD Pop */
+    .rad-pop {
+      color: var(--red);
+      display: inline-block;
+      transform: rotate(-2deg);
+      text-shadow: 3px 3px 0px rgba(29, 78, 216, 0.85);
+      padding: 0 3px;
+      transition: transform 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .brand-link:hover .rad-pop {
+      transform: rotate(0deg) scale(1.06);
+      text-shadow: 4px 4px 0px var(--blue);
+    }
+
+    /* Editorial Comic Offset Shadows & Cards */
+    .btn-primary-comic {
+      background: var(--red);
+      color: #FFFFFF;
+      box-shadow: 4px 4px 0px var(--blue);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary-comic:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--blue);
+    }
+
+    .btn-secondary-comic {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary-comic:hover {
+      border-color: var(--blue);
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0px rgba(29, 78, 216, 0.65);
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red);
+      box-shadow: 3px 3px 0px var(--blue);
+    }
+
+    .portfolio-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translate(-3px, -3px);
+      border-color: var(--blue);
+      box-shadow: 6px 6px 0px rgba(226, 54, 54, 0.9);
+    }
+
+    .portfolio-card.hidden-card {
+      display: none;
+    }
+
+    .play-circle {
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .portfolio-card:hover .play-circle {
+      transform: scale(1.1);
+      background-color: var(--blue);
+    }
+
+    /* Modal Styles */
+    .modal-backdrop {
+      background: rgba(9, 12, 16, 0.88);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--blue);
+      box-shadow: 8px 8px 0px var(--red);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E23636] selection:text-white">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#0D1117]/95 backdrop-blur-md border-b border-[#262C36]">
+    <div class="max-w-6xl mx-auto px-5 h-[68px] flex items-center justify-between">
+      <a href="#about" class="brand-link font-display text-2xl tracking-wide text-[#F8F9FA] inline-flex items-center">
+        M. B<span class="rad-pop">RAD</span>LEY
+      </a>
+      <nav>
+        <ul class="flex items-center gap-6 text-sm font-medium text-[#9CA3AF]">
+          <li><a href="#work" class="hover:text-[#F8F9FA] transition-colors">Work</a></li>
+          <li><a href="#about" class="hover:text-[#F8F9FA] transition-colors">About</a></li>
+          <li><a href="#connect" class="hover:text-[#F8F9FA] transition-colors">Connect</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="about" class="relative benday-hero border-b border-[#262C36] overflow-hidden">
+    <!-- Subtle Atmospheric Glows -->
+    <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 82% 20%, rgba(29,78,216,0.16), transparent 45%), radial-gradient(circle at 12% 82%, rgba(226,54,54,0.12), transparent 42%);"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 py-20 sm:py-24 md:py-28">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-widest px-3 py-1.5 mb-5" style="box-shadow: 3px 3px 0px #E23636;">
+          Film &bull; Photography &bull; Strategy
+        </span>
+
+        <h1 class="brand-link font-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-[#F8F9FA] mb-6">
+          M. B<span class="rad-pop">RAD</span>LEY
+        </h1>
+
+        <div class="mb-8 max-w-2xl">
+          <div class="border-l-4 border-[#E23636] pl-4 sm:pl-5 pr-4 py-3 bg-[#161B22]/70 rounded-r-md" style="box-shadow: 4px 4px 0px rgba(29, 78, 216, 0.35);">
+            <div class="flex flex-wrap items-baseline gap-2 mb-2.5">
+              <span class="font-display text-2xl sm:text-3xl tracking-wide text-[#E23636]">rad</span>
+              <span class="font-mono text-sm text-[#93C5FD]">/ræd/</span>
+            </div>
+            <ol class="space-y-2 text-base sm:text-lg text-[#F8F9FA] list-decimal list-inside marker:text-[#E23636] marker:font-bold">
+              <li>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] mr-1">(adj.)</span>
+                very good, exciting, or cool; impressive and full of energy.
+              </li>
+              <li>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] mr-1">(noun)</span>
+                the work and life of M. Bradley Riches.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3.5">
+          <a href="#work" class="btn-primary-comic rounded-md px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+            Explore Work
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/basicallybradley03/" target="_blank" rel="noopener noreferrer" class="btn-secondary-comic rounded-md px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#E23636]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            @basicallybradley03
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Work Section -->
+  <main id="work" class="max-w-6xl mx-auto px-5 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 mb-9 border-b border-[#262C36]">
+      <div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase text-[#F8F9FA]">
+          Selected <span class="text-[#E23636]">Work</span>
+        </h2>
+        <p class="text-sm text-[#9CA3AF] mt-1">Click any card to watch videos, inspect case studies, or preview photo slots.</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter portfolio items">
+        <button class="filter-btn active rounded-md bg-[#161B22] border border-[#262C36] text-[#9CA3AF] hover:text-white hover:border-[#1D4ED8] px-4 py-2 text-xs sm:text-sm font-semibold transition-all" data-filter="all">
+          All
+        </button>
+        <button class="filter-btn rounded-md bg-[#161B22] border border-[#262C36] text-[#9CA3AF] hover:text-white hover:border-[#1D4ED8] px-4 py-2 text-xs sm:text-sm font-semibold transition-all" data-filter="video">
+          Film &amp; Video
+        </button>
+        <button class="filter-btn rounded-md bg-[#161B22] border border-[#262C36] text-[#9CA3AF] hover:text-white hover:border-[#1D4ED8] px-4 py-2 text-xs sm:text-sm font-semibold transition-all" data-filter="photo">
+          Photography
+        </button>
+        <button class="filter-btn rounded-md bg-[#161B22] border border-[#262C36] text-[#9CA3AF] hover:text-white hover:border-[#1D4ED8] px-4 py-2 text-xs sm:text-sm font-semibold transition-all" data-filter="strategy">
+          Case Studies
+        </button>
+      </div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- 1) Video 1 -->
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="video" onclick="openVideoModal('CMedl6QpB_o', 'Exploring my HOMETOWN as a TOURIST', 'Canon EOS R50 V • Edited in Adobe Premiere Pro')">
+        <div class="relative aspect-[16/10] benday-card-red border-b border-[#262C36] flex items-center justify-center p-5 text-center">
+          <div class="flex flex-col items-center gap-3 z-10">
+            <div class="play-circle w-14 h-14 rounded-full bg-[#E23636] text-white flex items-center justify-center shadow-lg ring-4 ring-white/15">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <span class="font-display text-lg tracking-wider text-white/95 uppercase">Watch Vlog</span>
+          </div>
+          <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-widest bg-black/50 border border-white/15 px-2 py-1 rounded text-white/80">
+            YouTube
+          </span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2.5">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">YouTube</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Canon EOS R50 V</span>
+          </div>
+          <h3 class="text-lg font-bold leading-snug text-[#F8F9FA]">Exploring my HOMETOWN as a TOURIST</h3>
+          <p class="text-sm text-[#9CA3AF]">A weekend vlog revisiting home through a tourist's lens—edited in Adobe Premiere Pro.</p>
+          <div class="mt-auto pt-3 border-t border-dashed border-[#262C36] text-xs text-[#9CA3AF]">
+            Click to open theater mode &rarr;
+          </div>
+        </div>
+      </article>
+
+      <!-- 2) Video 2 -->
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="video" onclick="openVideoModal('InCIDnss0CA', 'We Traveled 646 Miles to Try the Olivia Rodrigo Baja Blast', 'DJI Osmo Pocket 3 • Edited in Adobe Premiere Pro')">
+        <div class="relative aspect-[16/10] benday-card-blue border-b border-[#262C36] flex items-center justify-center p-5 text-center">
+          <div class="flex flex-col items-center gap-3 z-10">
+            <div class="play-circle w-14 h-14 rounded-full bg-[#E23636] text-white flex items-center justify-center shadow-lg ring-4 ring-white/15">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <span class="font-display text-lg tracking-wider text-white/95 uppercase">Watch Road Trip</span>
+          </div>
+          <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-widest bg-black/50 border border-white/15 px-2 py-1 rounded text-white/80">
+            YouTube
+          </span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2.5">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">YouTube</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">DJI Osmo Pocket 3</span>
+          </div>
+          <h3 class="text-lg font-bold leading-snug text-[#F8F9FA]">We Traveled 646 Miles to Try the Olivia Rodrigo Baja Blast</h3>
+          <p class="text-sm text-[#9CA3AF]">Fast-paced road trip story edited for energy and pacing in Adobe Premiere Pro.</p>
+          <div class="mt-auto pt-3 border-t border-dashed border-[#262C36] text-xs text-[#9CA3AF]">
+            Click to open theater mode &rarr;
+          </div>
+        </div>
+      </article>
+
+      <!-- 3) Case Study 1: Walmart+ -->
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="strategy" onclick="openCaseModal('walmart')">
+        <div class="relative aspect-[16/10] benday-card-blue border-b border-[#262C36] flex flex-col items-center justify-center p-5 text-center">
+          <span class="font-display text-3xl text-[#F8F9FA] tracking-wider">WALMART<span class="text-[#E23636]">+</span></span>
+          <span class="text-xs uppercase tracking-widest text-[#93C5FD] mt-1 font-semibold">Brand &amp; Campaign Strategy</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2.5">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#1D4ED8]/20 border border-[#1D4ED8]/60 text-[#93C5FD]">Group Academic Project</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Unaffiliated</span>
+          </div>
+          <h3 class="text-lg font-bold leading-snug text-[#F8F9FA]">Walmart+ — "Get Crap Done"</h3>
+          <p class="text-sm text-[#9CA3AF]">Shifting perception from cheap brick-and-mortar convenience to an everyday, digital-first default.</p>
+          <div class="mt-auto pt-3 border-t border-dashed border-[#262C36] text-xs text-[#9CA3AF]">
+            Student group project at BYU &bull; View brief &rarr;
+          </div>
+        </div>
+      </article>
+
+      <!-- 4) Case Study 2: Build-A-Bear -->
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="strategy" onclick="openCaseModal('bab')">
+        <div class="relative aspect-[16/10] benday-card-red border-b border-[#262C36] flex flex-col items-center justify-center p-5 text-center">
+          <span class="font-display text-3xl text-[#F8F9FA] tracking-wider">BUILD-A-BEAR</span>
+          <span class="text-xs uppercase tracking-widest text-[#FCA5A5] mt-1 font-semibold">Brand Analysis</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2.5">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#1D4ED8]/20 border border-[#1D4ED8]/60 text-[#93C5FD]">Group Academic Project</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Unaffiliated</span>
+          </div>
+          <h3 class="text-lg font-bold leading-snug text-[#F8F9FA]">Build-A-Bear Workshop — "Building a Memory"</h3>
+          <p class="text-sm text-[#9CA3AF]">Bridging nostalgic family roots with a growing teen and adult experiential retail audience.</p>
+          <div class="mt-auto pt-3 border-t border-dashed border-[#262C36] text-xs text-[#9CA3AF]">
+            Student group project at BYU &bull; View brief &rarr;
+          </div>
+        </div>
+      </article>
+
+      <!-- 5) Photography Cards (6 curated CSS Ben-Day placeholders) -->
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="photo" onclick="openPhotoModal('Downtown Bentonville', 'images/bentonville-spark-cafe.jpg', 'Warm golden-hour brick paired with The Spark Café neon sign.', 'Architecture')">
+        <div class="aspect-[16/10] benday-card-neutral border-b border-[#262C36] flex flex-col items-center justify-center p-4 text-center" style="background-image: radial-gradient(rgba(226,54,54,0.16) 1.5px, transparent 1.5px), linear-gradient(135deg, rgba(226,54,54,0.14), rgba(29,78,216,0.14)); background-size: 16px 16px, 100% 100%;">
+          <span class="font-display text-2xl text-white/95">PHOTO 01</span>
+          <span class="text-[11px] font-mono text-[#D1D5DB] mt-1 bg-black/40 px-2 py-0.5 rounded">images/bentonville-spark-cafe.jpg</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">Photography</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Architecture</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#F8F9FA]">Downtown Bentonville</h3>
+          <p class="text-sm text-[#9CA3AF]">Golden-hour light on brick and The Spark Café neon sign.</p>
+        </div>
+      </article>
+
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="photo" onclick="openPhotoModal('Premier Deli Café', 'images/nyc-premier-cafe.jpg', 'High-energy New York City corner with bold red-and-gold signage.', 'Street')">
+        <div class="aspect-[16/10] benday-card-neutral border-b border-[#262C36] flex flex-col items-center justify-center p-4 text-center" style="background-image: radial-gradient(rgba(29,78,216,0.18) 1.5px, transparent 1.5px), linear-gradient(135deg, rgba(226,54,54,0.18), rgba(13,17,23,0.9)); background-size: 16px 16px, 100% 100%;">
+          <span class="font-display text-2xl text-white/95">PHOTO 02</span>
+          <span class="text-[11px] font-mono text-[#D1D5DB] mt-1 bg-black/40 px-2 py-0.5 rounded">images/nyc-premier-cafe.jpg</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">Photography</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Street</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#F8F9FA]">Premier Deli Café</h3>
+          <p class="text-sm text-[#9CA3AF]">Busy NYC corner framed around classic red-and-gold signage.</p>
+        </div>
+      </article>
+
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="photo" onclick="openPhotoModal('Foggy Midtown Towers', 'images/nyc-foggy-towers.jpg', 'Vertical contrast between historic masonry and modern glass disappearing into fog.', 'Cityscape')">
+        <div class="aspect-[16/10] benday-card-neutral border-b border-[#262C36] flex flex-col items-center justify-center p-4 text-center" style="background-image: radial-gradient(rgba(248,249,250,0.12) 1.4px, transparent 1.4px), linear-gradient(180deg, rgba(29,78,216,0.22), rgba(13,17,23,0.92)); background-size: 18px 18px, 100% 100%;">
+          <span class="font-display text-2xl text-white/95">PHOTO 03</span>
+          <span class="text-[11px] font-mono text-[#D1D5DB] mt-1 bg-black/40 px-2 py-0.5 rounded">images/nyc-foggy-towers.jpg</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">Photography</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Cityscape</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#F8F9FA]">Foggy Midtown Towers</h3>
+          <p class="text-sm text-[#9CA3AF]">Historic brick stacked against skyscrapers fading into low clouds.</p>
+        </div>
+      </article>
+
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="photo" onclick="openPhotoModal('Alpine Last Light', 'images/utah-peak-sunset.jpg', 'Pine-framed ridge catching the last warm light of the day.', 'Landscape')">
+        <div class="aspect-[16/10] benday-card-neutral border-b border-[#262C36] flex flex-col items-center justify-center p-4 text-center" style="background-image: radial-gradient(rgba(226,54,54,0.15) 1.5px, transparent 1.5px), linear-gradient(180deg, rgba(29,78,216,0.18), rgba(226,54,54,0.16)); background-size: 16px 16px, 100% 100%;">
+          <span class="font-display text-2xl text-white/95">PHOTO 04</span>
+          <span class="text-[11px] font-mono text-[#D1D5DB] mt-1 bg-black/40 px-2 py-0.5 rounded">images/utah-peak-sunset.jpg</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">Photography</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Landscape</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#F8F9FA]">Alpine Last Light</h3>
+          <p class="text-sm text-[#9CA3AF]">Quiet pine-framed ridge catching warm sunset light.</p>
+        </div>
+      </article>
+
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="photo" onclick="openPhotoModal('Courtyard Lights', 'images/courtyard-lights.jpg', 'Saturated magenta, blue, and amber night lighting against brick.', 'Night Color')">
+        <div class="aspect-[16/10] benday-card-neutral border-b border-[#262C36] flex flex-col items-center justify-center p-4 text-center" style="background-image: radial-gradient(rgba(29,78,216,0.22) 1.6px, transparent 1.6px), linear-gradient(135deg, rgba(226,54,54,0.24), rgba(29,78,216,0.26)); background-size: 15px 15px, 100% 100%;">
+          <span class="font-display text-2xl text-white/95">PHOTO 05</span>
+          <span class="text-[11px] font-mono text-[#D1D5DB] mt-1 bg-black/40 px-2 py-0.5 rounded">images/courtyard-lights.jpg</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">Photography</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Night Color</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#F8F9FA]">Courtyard Lights</h3>
+          <p class="text-sm text-[#9CA3AF]">Vivid magenta, blue, and amber string lights overhead.</p>
+        </div>
+      </article>
+
+      <article class="portfolio-card rounded-lg overflow-hidden flex flex-col cursor-pointer" data-category="photo" onclick="openPhotoModal('In Motion', 'images/motion-blur-couple.jpg', 'Expressive panning blur through trees capturing raw movement.', 'Motion')">
+        <div class="aspect-[16/10] benday-card-neutral border-b border-[#262C36] flex flex-col items-center justify-center p-4 text-center" style="background-image: radial-gradient(rgba(248,249,250,0.12) 1.4px, transparent 1.4px), linear-gradient(90deg, rgba(29,78,216,0.18), rgba(226,54,54,0.18)); background-size: 16px 16px, 100% 100%;">
+          <span class="font-display text-2xl text-white/95">PHOTO 06</span>
+          <span class="text-[11px] font-mono text-[#D1D5DB] mt-1 bg-black/40 px-2 py-0.5 rounded">images/motion-blur-couple.jpg</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1 gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">Photography</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#262C36] text-[#9CA3AF]">Motion</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#F8F9FA]">In Motion</h3>
+          <p class="text-sm text-[#9CA3AF]">Intentional slow-shutter panning blur through the trees.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- VSCO Archive CTA (visible for All & Photography filters) -->
+    <div id="vsco-cta" class="mt-8 flex justify-end">
+      <a
+        href="https://vsco.co/bradleyriches"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary-comic rounded-md px-5 py-3 text-sm font-semibold inline-flex items-center gap-2"
+      >
+        More Photos on VSCO &rarr;
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="connect" class="border-t border-[#262C36] bg-[#0D1117]">
+    <div class="max-w-6xl mx-auto px-5 py-9 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#9CA3AF]">
+      <div>&copy; 2026 <strong class="text-[#F8F9FA]">M. Bradley Riches II</strong></div>
+      <div class="flex items-center gap-6 font-medium text-[#F8F9FA]">
+        <a href="https://www.youtube.com/watch?v=CMedl6QpB_o" target="_blank" rel="noopener noreferrer" class="hover:text-[#E23636] transition-colors">YouTube</a>
+        <a href="https://www.instagram.com/basicallybradley03/" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D4ED8] transition-colors">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal / Lightbox -->
+  <div id="modal-backdrop" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" onclick="if (event.target === this) closeModal()">
+    <div class="modal-panel rounded-lg w-full max-w-3xl max-h-[90vh] overflow-y-auto relative p-6 sm:p-7">
+      <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-md bg-[#0D1117] border border-[#262C36] text-[#F8F9FA] hover:border-[#E23636] hover:text-[#E23636] flex items-center justify-center text-xl leading-none transition-colors cursor-pointer">
+        &times;
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // Filterable Grid Logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+    const vscoCta = document.getElementById('vsco-cta');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-filter');
+        portfolioCards.forEach((card) => {
+          const matches = selected === 'all' || card.getAttribute('data-category') === selected;
+          card.classList.toggle('hidden-card', !matches);
+        });
+
+        // Show VSCO link only when All or Photography is active
+        if (vscoCta) {
+          const showVsco = selected === 'all' || selected === 'photo';
+          vscoCta.classList.toggle('hidden', !showVsco);
+          vscoCta.classList.toggle('flex', showVsco);
+        }
+      });
+    });
+
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalContent = document.getElementById('modal-content');
+
+    function showModal() {
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+      modalBackdrop.classList.remove('flex');
+      modalContent.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    // YouTube Theater-Mode Modal
+    function openVideoModal(videoId, title, meta) {
+      modalContent.innerHTML = `
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">
+          Basically Bradley &bull; YouTube
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl text-[#F8F9FA] mt-2.5 pr-8">${title}</h2>
+        <p class="text-xs text-[#9CA3AF] mt-1">${meta}</p>
+        <div class="relative w-full aspect-video bg-black rounded-md overflow-hidden mt-4 border border-[#262C36]">
+          <iframe
+            class="absolute inset-0 w-full h-full border-0"
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+            title="${title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      `;
+      showModal();
+    }
+
+    // Case Study Modal Data
+    const caseStudies = {
+      walmart: {
+        title: 'Walmart+ — "Get Crap Done"',
+        disclaimer: 'Student group project at BYU &bull; Not affiliated with, endorsed by, or commissioned by Walmart.',
+        boxes: [
+          {
+            heading: 'The Challenge',
+            body: 'Shift perception from cheap brick-and-mortar convenience to an everyday, digital-first default for the entire household.'
+          },
+          {
+            heading: 'Key Insight',
+            body: 'Doorstep reliability is the #1 driver of membership retention—and young adults are shedding the stigma around loud budgeting.'
+          },
+          {
+            heading: 'Brand Edge',
+            body: '90% of Americans live within 10 miles of a Walmart or Sam’s Club.'
+          },
+          {
+            heading: 'Messaging Pillars',
+            body: 'Targeting household decision-makers, busy families, and students around saving time, reframing instant gratification, and getting crap done.'
+          }
+        ]
+      },
+      bab: {
+        title: 'Build-A-Bear Workshop — "Building a Memory"',
+        disclaimer: 'Student group project at BYU &bull; Not affiliated with, endorsed by, or commissioned by Build-A-Bear Workshop.',
+        boxes: [
+          {
+            heading: 'The Challenge',
+            body: 'Weak loyalty, declining mall traffic, and identity tension between core kid shoppers and the 40%+ of revenue coming from teens and adults.'
+          },
+          {
+            heading: 'Key Insight',
+            body: 'Interviews showed consumers see the plush as overpriced and dated—yet remain deeply attached to the shared experience of building one in person.'
+          },
+          {
+            heading: 'Positioning',
+            body: 'Own the crossover between stuffed animals and experiential retail.'
+          },
+          {
+            heading: 'Future Direction',
+            body: 'Upgrade stores to a Disney-caliber feel, expand softer/trendier plush variety, and grow year-round occasions with limited drops.'
+          }
+        ]
+      }
+    };
+
+    function openCaseModal(key) {
+      const data = caseStudies[key];
+      if (!data) return;
+
+      const boxesHtml = data.boxes
+        .map(
+          (item) => `
+            <div class="bg-[#0D1117] border border-[#262C36] rounded-md p-4">
+              <h4 class="text-[11px] font-bold uppercase tracking-widest text-[#E23636] mb-1.5">${item.heading}</h4>
+              <p class="text-sm text-[#E5E7EB] leading-relaxed">${item.body}</p>
+            </div>
+          `
+        )
+        .join('');
+
+      modalContent.innerHTML = `
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#1D4ED8]/20 border border-[#1D4ED8]/60 text-[#93C5FD]">
+          Group Academic Project &bull; Unaffiliated
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl text-[#F8F9FA] mt-2.5 pr-8">${data.title}</h2>
+        <div class="mt-4 mb-5 bg-[#1D4ED8]/15 border-l-4 border-[#1D4ED8] rounded-r-md px-4 py-3 text-sm text-[#BFDBFE]">
+          ${data.disclaimer}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          ${boxesHtml}
+        </div>
+      `;
+      showModal();
+    }
+
+    // Photography Lightbox Modal
+    function openPhotoModal(title, filename, description, category) {
+      modalContent.innerHTML = `
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#E23636]/15 border border-[#E23636]/50 text-[#FCA5A5]">
+          Photography &bull; ${category}
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl text-[#F8F9FA] mt-2.5 pr-8">${title}</h2>
+        <p class="text-sm text-[#9CA3AF] mt-1 mb-4">${description}</p>
+        <div class="aspect-[16/10] w-full benday-card-neutral border border-[#262C36] rounded-md flex flex-col items-center justify-center p-6 text-center">
+          <span class="font-display text-3xl text-white/95 mb-2">IMAGE SLOT</span>
+          <p class="text-sm text-[#D1D5DB] max-w-md">
+            Drop your exported photo at <code class="bg-black/50 text-[#93C5FD] px-2 py-0.5 rounded">${filename}</code> and replace this placeholder block with an <code class="bg-black/50 text-[#FCA5A5] px-1.5 py-0.5 rounded">&lt;img src="${filename}"&gt;</code> tag when publishing.
+          </p>
+        </div>
+      `;
+      showModal();
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalBackdrop.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
